@@ -1,6 +1,5 @@
 version: 1
-raw_root: /Users/quge/_data/raw
-processed_root: /Users/quge/_data/processed
+raw_root: /Users/quge/_data/cf/raw
 
 datasets:
   # 1. AI Agent execution traces (9 Parquet shards)
