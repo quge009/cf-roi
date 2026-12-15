@@ -1,0 +1,17 @@
+version: 1
+phase1:
+  tasks_per_source: 1000
+  seed: 42
+  benchmark: fixed
+  manual_review_probability: 0.20
+  # 每次活动的处理秒数和费用（人民币分），均为情景假设。
+  activities:
+    other: {seconds: 60, cost_fen: 100}
+    manual: {seconds: 300, cost_fen: 500}
+    ai_check: {seconds: 15, cost_fen: 50}
+    manual_review: {seconds: 300, cost_fen: 500}
+  # 按数据集组 ID 选择改造环节，支持活动名精确匹配或后缀匹配。
+  targets:
+    bpi2017: {exact: W_Validate application}
+    bpi2019: {exact: Record Invoice Receipt}
+    bpi2020: {suffix: " by ADMINISTRATION"}

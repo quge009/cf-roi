@@ -1,0 +1,191 @@
+version: 1
+data_root: /Users/quge/_data/cf
+
+# 文件继承组级配置。未核实的版本或许可留为 null。
+datasets:
+  agent_traces:
+    role: ai_execution
+    description: Exgentic Agent LLM Traces v2
+    enabled: true
+    format: parquet
+    source: https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2
+    revision: v2
+    license: CDLA-Permissive-2.0
+    default_dept: Agent_Runtime
+    workflow: wf_agent_traces
+    files:
+      - id: agent_llm_traces_v2_0000
+        path: agent_llm_traces_v2/data/train/0000.parquet
+        checksum: sha256:f7cd079798f47b7610963c08105055b935316c6223f74d3fc03c401348590011
+      - id: agent_llm_traces_v2_0001
+        path: agent_llm_traces_v2/data/train/0001.parquet
+        checksum: sha256:ef6fb9129aae06a155cc01f1868a707f1544fe9ae11df3c04fff3e71a964ac2c
+      - id: agent_llm_traces_v2_0002
+        path: agent_llm_traces_v2/data/train/0002.parquet
+        checksum: sha256:d380ea81f8ac2ee05c0ace3a7ac7896272fc437e1e3b3a47d90de544b525477e
+      - id: agent_llm_traces_v2_0003
+        path: agent_llm_traces_v2/data/train/0003.parquet
+        checksum: sha256:e7ab71e7eae7dd44197a448dbee512407a2a0ae0382b58f5f8a36633edba7d9e
+      - id: agent_llm_traces_v2_0004
+        path: agent_llm_traces_v2/data/train/0004.parquet
+        checksum: sha256:283f16603e52d9d1c82b1a4a826f3ee7c09916bae036e950ed1bae683037fc80
+      - id: agent_llm_traces_v2_0005
+        path: agent_llm_traces_v2/data/train/0005.parquet
+        checksum: sha256:f17f9f64139860b628cab938771f91dd141952f14eb21f88fa62df335c0f4d84
+      - id: agent_llm_traces_v2_0006
+        path: agent_llm_traces_v2/data/train/0006.parquet
+        checksum: sha256:fd5e280a14b4b2116c1cdcb0b1cb945da66280d999f3c56f8848a74fdb6247e3
+      - id: agent_llm_traces_v2_0007
+        path: agent_llm_traces_v2/data/train/0007.parquet
+        checksum: sha256:d22806edf2baff6ce13a63b1f6347d7b30012624222344ebe8ed82f0d84ed3d6
+      - id: agent_llm_traces_v2_0008
+        path: agent_llm_traces_v2/data/train/0008.parquet
+        checksum: sha256:2aa8507830af585ac977820210adc4fc80abb7a0bbcb89bc23b6a780ff55d064
+
+  bpi2017:
+    role: enterprise_workflow
+    description: 信贷申请
+    enabled: true
+    format: xes
+    source: BPI Challenge 2017
+    revision: null
+    license: null
+    default_dept: Credit_Ops
+    files:
+      - id: bpi2017_main
+        path: bpi2017/BPI Challenge 2017_1_all/BPI Challenge 2017.xes
+        workflow: wf_bpi2017_credit
+        checksum: sha256:d653a36d36fac668638d65c90b803670bab6e599aa23e3f7dd4f0d5d0b216b1c
+
+  bpi2019:
+    role: enterprise_workflow
+    description: 采购付款
+    enabled: true
+    format: xes
+    source: BPI Challenge 2019
+    revision: null
+    license: null
+    default_dept: Procurement_Ops
+    files:
+      - id: bpi2019_main
+        path: bpi2019/BPI_Challenge_2019.xes
+        workflow: wf_bpi2019_p2p
+        checksum: sha256:af63bc687fc4152f2123b05c3af7772b37ef3fce2d3f67f812666c9e356baae7
+
+  bpi2020:
+    role: enterprise_workflow
+    description: 报销、付款与差旅许可
+    enabled: true
+    format: xes
+    source: BPI Challenge 2020
+    revision: null
+    license: null
+    default_dept: Expense_Ops
+    files:
+      - id: bpi2020_domestic
+        path: bpi2020/BPI Challenge 2020_ Domestic Declarations_1_all/DomesticDeclarations.xes
+        workflow: wf_bpi2020_domestic
+        checksum: sha256:b681556df88103c13beceb448b66501d26e92d65cc90c185c21affa2aa607b9f
+      - id: bpi2020_international
+        path: bpi2020/BPI Challenge 2020_ International Declarations_1_all/InternationalDeclarations.xes
+        workflow: wf_bpi2020_intl
+        checksum: sha256:381e793931dbe8c393e7504ec98d66172eb9ba89802d97652c054cd61036598e
+      - id: bpi2020_prepaid
+        path: bpi2020/BPI Challenge 2020_ Prepaid Travel Costs_1_all/PrepaidTravelCost.xes
+        workflow: wf_bpi2020_prepaid
+        checksum: sha256:fa88510a5b55ed329ebb014370dd6631db7f93b1b01cc378cc2f95296ea5ea9c
+      - id: bpi2020_payment
+        path: bpi2020/BPI Challenge 2020_ Request For Payment_1_all/RequestForPayment.xes
+        workflow: wf_bpi2020_payment
+        default_dept: Finance_Ops
+        checksum: sha256:b407d78911f56c551964a78cbb01f272614e5367e700888e99b3f0f56a0b8d34
+      - id: bpi2020_permit
+        path: bpi2020/BPI Challenge 2020_ Travel Permit Data_1_all/PermitLog.xes
+        workflow: wf_bpi2020_permit
+        checksum: sha256:6d86bd098594f30781a00c126f285063d28f92481d5e04bb6244de782b7f6593
+
+  prosimos:
+    role: simulation_validation
+    description: Prosimos 信贷流程校验
+    enabled: true
+    source: https://github.com/AutomatedProcessImprovement/Prosimos
+    revision: 766368862136b21b78da50547268e4feb228240b
+    license: null
+    files:
+      - id: prosimos_model
+        path: testing_scripts/assets/demo_example/Credit_Application_Simulation.bpmn
+        format: bpmn
+        checksum: git-blob-sha1:267f14e50953e82ad122396ddf2db0c6f7d2ced7
+      - id: prosimos_parameters
+        path: testing_scripts/assets/demo_example/demo_example.json
+        format: json
+        checksum: git-blob-sha1:471ac939089ff43db02df07491dad40928d78914
+      - id: prosimos_log
+        path: testing_scripts/assets/demo_example/log_demo_filtered_opt.xes
+        format: xes
+        checksum: git-blob-sha1:590b143a87a51a3d93574e7f9b071ecbfead17c9
+
+  tau2:
+    role: task_semantics
+    description: τ²-bench 航空、零售、电信任务及规则
+    enabled: true
+    source: https://github.com/sierra-research/tau2-bench
+    revision: d92229001ad574251e4696545abcae1e74c3edaf
+    license: MIT
+    files:
+      - id: tau2_license
+        path: LICENSE
+        format: text
+        checksum: git-blob-sha1:f0323a32227c1327820da33d2fb9d3338a27ac84
+      - id: tau2_airline_tasks
+        path: data/tau2/domains/airline/tasks.json
+        format: json
+        checksum: git-blob-sha1:ea4ff5e3f5e3d97ca391846a6e8dd9eb3437dc80
+      - id: tau2_airline_split_tasks
+        path: data/tau2/domains/airline/split_tasks.json
+        format: json
+        checksum: git-blob-sha1:c83cce155671e66a6bf07450fd2845fe0eb1f229
+      - id: tau2_airline_policy
+        path: data/tau2/domains/airline/policy.md
+        format: md
+        checksum: git-blob-sha1:8098be7db3f47de943fad39d1e057ede6cc6cd04
+      - id: tau2_retail_tasks
+        path: data/tau2/domains/retail/tasks.json
+        format: json
+        checksum: git-blob-sha1:e95a9f898b2d1f6568ea8faec78edc3767ce747d
+      - id: tau2_retail_split_tasks
+        path: data/tau2/domains/retail/split_tasks.json
+        format: json
+        checksum: git-blob-sha1:8b20704a17aa1940b1e58668f89dcef2ddaeeea3
+      - id: tau2_retail_policy
+        path: data/tau2/domains/retail/policy.md
+        format: md
+        checksum: git-blob-sha1:d127e6b074654926f337d0d98b0e669ebe90d19e
+      - id: tau2_telecom_tasks
+        path: data/tau2/domains/telecom/tasks.json
+        format: json
+        checksum: git-blob-sha1:6f41a5e3489e187fa247d729706509d8250a31c1
+      - id: tau2_telecom_split_tasks
+        path: data/tau2/domains/telecom/split_tasks.json
+        format: json
+        checksum: git-blob-sha1:a5b01687eaaa5c669f792bff33c0d6ec13be36fd
+      - id: tau2_telecom_main_policy
+        path: data/tau2/domains/telecom/main_policy.md
+        format: md
+        checksum: git-blob-sha1:c55f5bd10c49a3d0b48f6e83a3168e6242fb2be7
+      - id: tau2_telecom_main_policy_solo
+        path: data/tau2/domains/telecom/main_policy_solo.md
+        format: md
+        checksum: git-blob-sha1:2da88ab26054dbd574e48353e54b4296f0e554dd
+      - id: tau2_telecom_tech_support_manual
+        path: data/tau2/domains/telecom/tech_support_manual.md
+        format: md
+        checksum: git-blob-sha1:b64a9f1433bfb62bdaf9e5c1d90c10e833b26c17
+      - id: tau2_telecom_tech_support_workflow
+        path: data/tau2/domains/telecom/tech_support_workflow.md
+        format: md
+        checksum: git-blob-sha1:36104c70ea1caf5adfbbc8b26b61e29a1da72a7c
+      - id: tau2_telecom_tech_support_workflow_solo
+        path: data/tau2/domains/telecom/tech_support_workflow_solo.md
+        format: md
+        checksum: git-blob-sha1:768d8f446ee7bd9d301f614a03d9a403810c2ecc
